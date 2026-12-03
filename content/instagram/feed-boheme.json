@@ -1,7 +1,12 @@
 {
   "account": "bohememag",
-  "aggiornato": "2026-12-01",
+  "aggiornato": "2026-12-03",
   "post": [
+    {
+      "foto": "img/boheme/instagram/17917934892472877.jpg",
+      "link": "https://www.instagram.com/p/DgcgVS0jXFz/",
+      "data": "2026-12-02T12:00:03+0000"
+    },
     {
       "foto": "img/boheme/instagram/18376740835243992.jpg",
       "link": "https://www.instagram.com/p/DgZ7ioQje2s/",
@@ -116,11 +121,6 @@
       "foto": "img/boheme/instagram/18108035870264758.jpg",
       "link": "https://www.instagram.com/p/DeRWgOrAR4c/",
       "data": "2026-10-09T11:00:15+0000"
-    },
-    {
-      "foto": "img/boheme/instagram/18644225860025876.jpg",
-      "link": "https://www.instagram.com/p/DeOxtmmDQcE/",
-      "data": "2026-10-08T11:00:17+0000"
     }
   ]
 }
