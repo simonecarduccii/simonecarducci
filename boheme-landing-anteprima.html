@@ -4,10 +4,265 @@
 <meta name="robots" content="noindex,nofollow">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bohème · Landing · Anteprima</title>
+<title>Bohème Magazine · Landing · Anteprima</title>
+<meta name="description" content="Anteprima della landing Bohème (non pubblicata).">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Anteprima fedele al Figma "Bohème Landing · Auto layout · 2026-12-03" (frame Desktop 1366).
+   Il file Figma contiene solo il frame desktop: la versione 375 px segue i breakpoint della specifica (900, 640, 480). */
+:root{
+ --paper:#fbfbfb;--ink:#151515;--ink-2:#585858;--ink-3:#3b3b3b;--rule:#e4e4e4;--ph:#efefef;--ph-dark:#d9d9d9;
+ --fondale:#fffdf5;--click:#f1e9ce;--nero-100:#252114;--giallo:#cca40b;--black:#0b0b0b;
+ --footer-bg:#151515;--footer-ink:#eeedea;--footer-ink-2:#8e8c88;--footer-rule:#3a3936;
+ --pad:clamp(16px,2.64vw,36px);--gutter:16px;
+ --font-sans:"Hanken Grotesk","Helvetica Neue",Arial,sans-serif;
+ --font-ui:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--fondale);color:var(--ink);font-family:var(--font-sans);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}ul{list-style:none}img{display:block;max-width:100%}
+:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.label{font-size:11px;font-weight:500;letter-spacing:.08em;line-height:1.2;text-transform:uppercase;color:var(--ink-2)}
+.ph{background:var(--ph);color:var(--ink-3);display:flex;align-items:center;justify-content:center;text-align:center;padding:16px}
+
+/* header (sovrapposto all'hero) */
+.site-header{position:absolute;left:0;right:0;top:0;z-index:10;height:78.57px;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:0 18.67px;background:rgba(37,33,20,.1);color:#fff;font-family:var(--font-ui)}
+.brand img{width:146px;height:auto}
+.nav{display:flex;align-items:center;gap:20px;font-size:11.67px;letter-spacing:-.005em}
+.nav .sep{width:1px;height:24px;background:rgba(255,255,255,.5)}
+.nav .pill{background:var(--giallo);color:#fdfdfd;padding:6.2px 12.4px;border-radius:14px}
+.nav a:hover{text-decoration:underline;text-underline-offset:3px}
+
+/* hero */
+.hero{position:relative;height:729px;background:var(--ph-dark);color:var(--ink-3);display:flex;align-items:center;justify-content:center;padding:16px;text-align:center}
+.hero .credit{position:absolute;left:27px;bottom:18px;text-align:left}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.rule{height:1px;background:var(--rule)}
+
+/* presentazione */
+.intro{max-width:600px;margin:0 auto;padding:88px 0 0;font-size:20px;line-height:1.5}
+.intro-wrap{padding:0 var(--pad)}
+
+/* open call */
+.opencall{padding:45px clamp(16px,4.55vw,62px) 0;margin-top:0}
+.oc-grid{max-width:1192px;margin:0 auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.oc-grid li{padding:6.22px;aspect-ratio:297.94/376.5}
+.oc-grid img{width:100%;height:100%;object-fit:cover}
+.oc-more{display:flex;align-items:center;justify-content:center;height:133px;font-family:var(--font-ui);font-weight:700;font-size:11.67px;letter-spacing:-.005em;color:#000}
+.oc-more:hover{text-decoration:underline;text-underline-offset:3px}
+
+/* banner click */
+.banner{background:var(--click);padding:12.4px clamp(16px,3.64vw,49.8px);height:210.8px;font-family:var(--font-ui);color:var(--nero-100)}
+.banner-in{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12.4px;padding-top:24.9px;text-align:center}
+.banner h2{font-size:18.67px;font-weight:700;letter-spacing:-.005em;line-height:1}
+.banner p{font-size:12.45px;line-height:1.45;max-width:531px;margin-top:7.8px;letter-spacing:-.005em}
+.banner .btn{background:rgba(37,33,20,.75);color:#fff;font-size:11.67px;padding:7.8px 18.67px;border-radius:78px;line-height:1}
+.banner .btn:hover{background:var(--nero-100)}
+.spacer{height:74px}
+
+/* fascia nera */
+.band{background:var(--black);color:#fff;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:40px 0;padding:72px var(--pad)}
+.band-text{flex:1 1 260px;min-width:260px;display:flex;flex-direction:column;gap:16px;line-height:1.2;padding-right:36px}
+.band .label{color:var(--ink-2)}
+.band h2{font-size:clamp(26px,2.64vw,36px);font-weight:600;letter-spacing:-.01em;line-height:1.2}
+.band .cta{font-size:21.2px;font-weight:600;letter-spacing:-.01em;width:max-content}
+.band .cta:hover{text-decoration:underline;text-underline-offset:4px}
+.pages{flex:1 1 260px;min-width:260px;display:flex;gap:16px}
+.pages .ph{flex:1;height:375px;min-width:0;background:var(--ink-2)}
+
+/* feed */
+.feed-wrap{padding:120px var(--pad) 0;display:flex;flex-direction:column;gap:16px}
+.feed{display:flex;flex-wrap:wrap;gap:20px 16px}
+.feed .ph{flex:1 1 140px;min-width:140px;height:336px}
+
+/* link instagram */
+.link-ig{padding:120px var(--pad) 0;display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center}
+.big-link{font-weight:700;font-size:clamp(40px,5.86vw,80px);line-height:1.3;letter-spacing:-.03em}
+.big-link:hover{text-decoration:underline;text-underline-offset:8px;text-decoration-thickness:3px}
+
+/* sponsor */
+.sponsor{padding:120px var(--pad)}
+.sponsor-head{display:flex;flex-direction:column;gap:12px}
+.sponsor-head h2{font-size:clamp(34px,3.8vw,52px);font-weight:600;line-height:1;letter-spacing:-.02em}
+.sponsor-head p.t{font-size:17px;line-height:1.55}
+.cards{margin-top:48px;display:flex;flex-wrap:wrap;gap:20px}
+.card{position:relative;flex:1 1 260px;min-width:260px;min-height:229px;border:1px solid var(--ink);padding:24px;display:flex;flex-direction:column;justify-content:space-between;gap:16px}
+.card:focus-within{outline:2px solid var(--ink);outline-offset:3px}
+.card .body{display:flex;flex-direction:column;gap:12px}
+.card h3{font-size:20px;font-weight:600;line-height:1.2}
+.card p{color:var(--ink-3)}
+.card p.label{color:var(--ink-2)}
+.card .go{font-weight:600;line-height:1.2}
+.card .go::after{content:"";position:absolute;inset:0}
+.card:hover .go{text-decoration:underline;text-underline-offset:4px}
+.form{margin-top:48px;border:1px solid var(--ink);padding:clamp(20px,2.93vw,40px);display:flex;flex-direction:column;gap:20px}
+.form h3{font-size:20px;font-weight:600;line-height:1.2}
+.row{display:flex;flex-wrap:wrap;gap:20px}
+.field{flex:1 1 180px;min-width:180px;display:flex;flex-direction:column;gap:6px}
+.field input,.field select,.field textarea{font:inherit;font-size:15px;color:var(--ink);background:var(--paper);border:1px solid var(--ink);border-radius:0;padding:10px 14px;height:44px;width:100%}
+.field textarea{height:110px;resize:vertical}
+.field ::placeholder{color:var(--ink-2);opacity:1}
+.field select{appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--ink) 50%),linear-gradient(135deg,var(--ink) 50%,transparent 50%);background-position:calc(100% - 20px) 19px,calc(100% - 15px) 19px;background-size:5px 5px;background-repeat:no-repeat}
+.privacy{display:flex;gap:10px;align-items:flex-start;color:var(--ink-3)}
+.privacy input{width:16px;height:16px;margin-top:4px;flex:none;accent-color:var(--ink);border-radius:0}
+.privacy a{text-decoration:underline;text-underline-offset:3px}
+.btn-primary{align-self:flex-start;font:inherit;font-weight:600;font-size:15px;line-height:1.2;background:var(--ink);color:var(--paper);border:0;border-radius:0;padding:14px 28px;cursor:pointer}
+.btn-primary:hover{text-decoration:underline;text-underline-offset:4px}
+
+/* footer */
+.site-footer{background:var(--footer-bg);color:var(--footer-ink);padding:88px var(--pad) 32px;display:flex;flex-direction:column;gap:12px}
+.f-cta{font-weight:700;font-size:clamp(56px,7.24vw,98.86px);line-height:.9;letter-spacing:-.05em;text-transform:uppercase;display:block}
+.f-email{font-weight:500;font-size:clamp(22px,2.93vw,40px);line-height:1.2;letter-spacing:-.02em;overflow-wrap:anywhere}
+.f-cta:hover,.f-email:hover{text-decoration:underline;text-underline-offset:6px}
+.f-cols{display:flex;flex-wrap:wrap;gap:20px 32px;padding-top:60px;align-items:flex-start}
+.f-cols>div{flex:1 1 150px;min-width:150px;display:flex;flex-direction:column;gap:14px;font-weight:500;font-size:15px;line-height:1.4;letter-spacing:.06em}
+.f-cols>div::before{content:"";height:1px;background:var(--footer-rule)}
+.f-cols h2{font-weight:500;font-size:inherit;text-transform:uppercase;color:var(--footer-ink-2)}
+.f-cols a:hover{text-decoration:underline;text-underline-offset:4px}
+.f-legal{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px;padding-top:60px;font-weight:500;font-size:14px;line-height:1.4;letter-spacing:.08em;text-transform:uppercase;color:var(--footer-ink-2)}
+.f-legal a:hover{text-decoration:underline}
+
+/* responsive: stessi punti di rottura della specifica (900, 640, 480) */
+@media(max-width:900px){
+ .hero{height:min(729px,100vw)}
+ .oc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:640px){
+ .site-header{height:64px;padding:0 16px}
+ .brand img{width:110px}
+ .nav a:not(.pill),.nav .sep{display:none}
+ .hero{height:min(729px,120vw)}
+ .intro{padding-top:56px;font-size:18px}
+ .banner{height:auto;padding:40px 16px}
+ .banner-in{padding-top:0}
+ .spacer{height:40px}
+ .band{padding:56px var(--pad)}
+ .band-text{padding-right:0}
+ .pages{flex-direction:column}
+ .pages .ph{flex:none;height:320px}
+ .feed-wrap,.link-ig,.sponsor{padding-top:72px}
+ .sponsor{padding-bottom:72px}
+ .site-footer{padding-top:56px}
+ .f-cols,.f-legal{padding-top:40px}
+}
+@media(max-width:480px){
+ .f-cols>div{flex-basis:100%}
+ .f-legal{flex-direction:column;align-items:flex-start;gap:12px}
+ .oc-more{height:96px}
+}
+</style>
 </head>
 <body>
-<!-- Segnaposto: il codice della pagina lo porta Matteo. Anteprima non indicizzata, non linkata, fuori da sitemap.xml. -->
-<main><p>Anteprima della landing Bohème in preparazione.</p></main>
+
+<header class="site-header">
+ <a class="brand" href="#top" aria-label="Bohème, inizio pagina"><img src="img/boheme-landing/logo-boheme.svg" width="146" height="54" alt="Bohème"></a>
+ <nav class="nav" aria-label="Menu principale">
+  <a href="#open-call">Open Call</a>
+  <a href="#cose">Chi siamo</a>
+  <span class="sep" aria-hidden="true"></span>
+  <a href="#sponsor">Lavora con noi</a>
+  <a class="pill" href="#contatti">Proponi il tuo progetto</a>
+ </nav>
+</header>
+
+<main id="top">
+ <section class="hero" aria-label="Apertura">
+  <p>[SEGNAPOSTO] Foto di apertura in a colori, 1366×729</p>
+  <p class="credit">Nome fotografo</p>
+ </section>
+ <div class="rule"></div>
+ <h1 class="sr-only">Bohème Magazine</h1>
+ <div class="intro-wrap"><p class="intro" id="cose">Bohème racconta l’arte emergente e raccoglie le opportunità che contano per chi la fa: bandi, residenze, premi, open call, mostre.</p></div>
+
+ <section class="opencall" id="open-call" aria-label="Open call">
+  <ul class="oc-grid">
+   <li><img src="img/boheme-landing/opencall-1.jpg" width="640" height="800" loading="lazy" alt=""></li>
+   <li><img src="img/boheme-landing/opencall-2.jpg" width="640" height="800" loading="lazy" alt=""></li>
+   <li><img src="img/boheme-landing/opencall-3.jpg" width="640" height="800" loading="lazy" alt=""></li>
+   <li><img src="img/boheme-landing/opencall-4.jpg" width="640" height="800" loading="lazy" alt=""></li>
+   <li><img src="img/boheme-landing/opencall-5.jpg" width="640" height="800" loading="lazy" alt=""></li>
+   <li><img src="img/boheme-landing/opencall-6.jpg" width="640" height="800" loading="lazy" alt=""></li>
+   <li><img src="img/boheme-landing/opencall-7.jpg" width="640" height="800" loading="lazy" alt=""></li>
+   <li><img src="img/boheme-landing/opencall-8.jpg" width="640" height="800" loading="lazy" alt=""></li>
+  </ul>
+  <a class="oc-more" href="#open-call">Guarda le altre Open Call</a>
+ </section>
+
+ <section class="banner" aria-labelledby="indipendente">
+  <div class="banner-in">
+   <div><h2 id="indipendente">Bohème è una realtà (davvero) indipendente</h2>
+   <p>Bohème è una vetrina per tutti gli artisti, ci impegnamo nel promuovere con imparzialità ogni tipo di arte. Stiamo cercando proprio te.</p></div>
+   <a class="btn" href="#contatti">Sono un artista</a>
+  </div>
+ </section>
+ <div class="spacer"></div>
+
+ <section class="band" aria-labelledby="statement">
+  <div class="band-text">
+   <p class="label">Manifesto</p>
+   <h2 id="statement">[Frase di apertura del magazine, da scrivere con Simone]</h2>
+   <a class="cta" href="#contatti">PARTECIPA ALL’INIZIATIVA</a>
+  </div>
+  <div class="pages">
+   <div class="ph">[SEGNAPOSTO] Pagina 1</div>
+   <div class="ph">[SEGNAPOSTO] Pagina 2</div>
+  </div>
+ </section>
+
+ <section class="feed-wrap" aria-labelledby="feed-t">
+  <p class="label" id="feed-t">Feed di Instagram</p>
+  <div class="feed">
+   <div class="ph">Post 1</div><div class="ph">Post 1</div><div class="ph">Post 1</div><div class="ph">Post 1</div><div class="ph">Post 1</div>
+  </div>
+ </section>
+
+ <section class="link-ig">
+  <p class="label">Il magazine continua su Instagram</p>
+  <a class="big-link" href="https://www.instagram.com/bohememag/" target="_blank" rel="noopener">@bohememag →</a>
+ </section>
+
+ <section class="sponsor" id="sponsor">
+  <div class="sponsor-head">
+   <p class="label">Diventa sponsor</p>
+   <h2>Sostieni l’arte emergente.</h2>
+   <p class="t">Bohème è letto ogni settimana da artisti e pubblico interessato a cultura e spettacolo. Se vuoi comparire accanto a bandi e progetti che contano, scrivici: ti rispondiamo con le opzioni.</p>
+  </div>
+  <ul class="cards">
+   <li class="card"><div class="body"><h3>Visibilità sul feed</h3><p>[Segnaposto: formato e frequenza dei post sponsor, da confermare.]</p><p class="label">Cosa ci serve</p><p>Il tuo brand, il messaggio e il periodo.</p></div><a class="go" href="#contatti">Scrivici →</a></li>
+   <li class="card"><div class="body"><h3>Open call e rubriche</h3><p>[Segnaposto: partner di una rubrica o di un bando.]</p><p class="label">Cosa ci serve</p><p>Obiettivo e pubblico di riferimento.</p></div><a class="go" href="#contatti">Scrivici →</a></li>
+   <li class="card"><div class="body"><h3>Contenuti dedicati</h3><p>[Segnaposto: progetto speciale o evento co-prodotto.]</p><p class="label">Cosa ci serve</p><p>Idea in poche righe e budget indicativo.</p></div><a class="go" href="#contatti">Scrivici →</a></li>
+  </ul>
+
+  <form class="form" id="contatti" onsubmit="return false">
+   <h3>Richiedi le opzioni sponsor</h3>
+   <div class="row">
+    <label class="field">Nome e cognome<input name="nome" autocomplete="name" placeholder="Mario Rossi" required></label>
+    <label class="field">Azienda o ente<input name="azienda" autocomplete="organization" placeholder="Nome azienda"></label>
+   </div>
+   <div class="row">
+    <label class="field">Email<input name="email" type="email" autocomplete="email" placeholder="nome@azienda.it" required></label>
+    <label class="field">Interesse<select name="interesse"><option>Visibilità sul feed</option><option>Open call e rubriche</option><option>Contenuti dedicati</option><option>Altro</option></select></label>
+   </div>
+   <label class="field">Messaggio (facoltativo)<textarea name="messaggio" placeholder="Raccontaci cosa ti interessa"></textarea></label>
+   <label class="privacy"><input type="checkbox" required><span>Ho letto l’<a href="#">informativa privacy</a> e acconsento al trattamento dei dati. [Testo legale da fornire]</span></label>
+   <button class="btn-primary" type="submit">Invia richiesta</button>
+  </form>
+ </section>
+</main>
+
+<footer class="site-footer">
+ <a class="f-cta" href="#contatti">DIVENTA SPONSOR</a>
+ <a class="f-email" href="mailto:info@bohememag.it">info@bohememag.it</a>
+ <div class="f-cols">
+  <div><h2>Contatti</h2><a href="#contatti">Modulo sponsor</a></div>
+  <div><h2>Altrove</h2><a href="https://www.instagram.com/bohememag/" target="_blank" rel="noopener">INSTAGRAM</a></div>
+  <div><h2>Sezioni</h2><a href="#cose">Cos’è</a><a href="#open-call">Formati</a><a href="#sponsor">Sponsor</a></div>
+  <div><h2>Legale</h2><a href="#">Privacy</a><a href="#">Cookie</a></div>
+ </div>
+ <div class="f-legal"><span>©2026 Bohème Magazine. Tutti i diritti riservati.</span><span>DEVELOPED BY SIMONE CARDUCCI</span><span>P.IVA 18337621009</span></div>
+</footer>
 </body>
 </html>
