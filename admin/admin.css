@@ -489,3 +489,8 @@ body.no-preview .preview { display: none; }
 .seq li.is-hidden { outline: 2px dashed #b00; outline-offset: -2px; }
 .seq .hid-tag { position: absolute; left: 6px; bottom: 6px; background: #b00; color: #fff; font-size: 11px; padding: 1px 6px; border-radius: 4px; pointer-events: none; }
 .seq li .hide-btn[aria-pressed="true"] { background: #b00; color: #fff; }
+
+.lp-opts { display: grid; gap: 8px; margin-bottom: 16px; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); }
+.lp-opt { display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border: 1px solid var(--rule); border-radius: 8px; background: #fff; cursor: pointer; }
+.lp-opt span { display: grid; gap: 2px; }
+.lp-opt:has(input:checked) { border-color: var(--ink); }
