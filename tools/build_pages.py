@@ -1811,8 +1811,35 @@ def main():
     for slug, q in drafts.items():
         if slug not in taken and slug not in free:
             build_free(q, file=f"{slug}-anteprima.html", draft=True)
+    sync_landing()
     for old, new in MOVED.items():
         redirect(old, new)
+
+
+def sync_landing():
+    """boheme-landing-anteprima.html (hand-made, noindex) shows the same blocks as boheme.html: the numbers, the formats
+    carousels, the Osservatorio band and the Instagram feed. Their markup is copied, as just built, between the
+    <!-- auto:name --> ... <!-- /auto:name --> markers, so the daily Instagram update reaches it too."""
+    f = ROOT / "boheme-landing-anteprima.html"
+    src = ROOT / "boheme.html"
+    if not f.is_file() or not src.is_file():
+        return
+    ref = src.read_text(encoding="utf-8")
+    block = lambda m: m.group(0) if m else ""
+    parts = {
+        "numbers": block(re.search(r'^  <ul class="bv-numbers[^\n]*</ul>$', ref, re.M)),
+        "formats": block(re.search(r'^  <ul class="bv-formats[^\n]*</ul>$', ref, re.M)),
+        "feed": block(re.search(r'^  <section class="bv-feed-wrap[^\n]*</section>$', ref, re.M)),
+        "focus": block(re.search(r'^  <section class="bv-focus.*?^  </section>$', ref, re.M | re.S)),
+    }
+    if parts["focus"]:  # the landing's own call to action, under the text of the band
+        parts["focus"] = re.sub(r'(<p class="bv-focus-more">.*?</p>)(</div>)',
+                                r'\1<a class="lp-cta" href="#contatti">PARTECIPA ALL’INIZIATIVA</a>\2', parts["focus"], count=1, flags=re.S)
+    s = f.read_text(encoding="utf-8")
+    for name, markup in parts.items():
+        if markup:  # nothing found in boheme.html: keep what the landing already has
+            s = re.sub(rf"(<!-- auto:{name} -->).*?(<!-- /auto:{name} -->)", lambda m: f"{m.group(1)}\n{markup}\n{m.group(2)}", s, flags=re.S)
+    f.write_text(s, encoding="utf-8")
 
 
 # Old addresses that now live elsewhere: a small page that forwards the visitor (and old links keep working).
