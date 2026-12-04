@@ -10,7 +10,7 @@ Without the secret it does nothing, and the grid keeps the photos chosen by hand
 
 Output:
 - the feed: img/<folder>/instagram/<id>.jpg (max 1080 px) and content/instagram/feed-<folder>.json
-  {"account", "aggiornato", "post": [{"foto", "link", "data"}]}, newest first;
+  {"account", "aggiornato", "post": [{"foto", "link", "data", "tipo"}]}, newest first;
 - posts chosen by hand: any Instagram post link written in a page of content/pagine/ (e.g. as the "foto"
   of a format, a slide of the focus or a cell of the grid) is downloaded to
   img/<folder>/instagram/scelti/<code>-<n>.jpg, where n is the slide of a carousel (the link's
@@ -371,7 +371,8 @@ def main():
             except Exception as e:
                 print("skip post", it["id"], e)
                 continue
-        posts.append({"foto": dest.relative_to(ROOT).as_posix(), "link": it["permalink"], "data": it.get("timestamp", "")})
+        posts.append({"foto": dest.relative_to(ROOT).as_posix(), "link": it["permalink"], "data": it.get("timestamp", ""),
+                      "tipo": it.get("media_type", "")})
     if not posts:
         print("Instagram feed: no posts returned, keeping the previous ones")
         return 0
