@@ -20,7 +20,7 @@ from urllib.parse import urlparse, unquote
 ROOT = Path(__file__).resolve().parent.parent
 MAX_IMG = 1.5 * 1024 * 1024
 STRICT = "--strict" in sys.argv
-SKIP_DIRS = {".git", "docs", "tools", "node_modules", ".github"}
+SKIP_DIRS = {".git", "docs", "tools", "node_modules", ".github", "archivio-landing"}  # archivio-landing: old drafts, kept as they were
 
 
 class Refs(HTMLParser):
