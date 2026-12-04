@@ -439,6 +439,7 @@
     if (node.posters) body.append(await postersPanel(node));
     if (node.videos) body.append(await videosPanel(node));
     if (node.instagram) body.append(await instagramPanel(node));
+    if (node.landingPost) body.append(await landingPostPanel());
     if (node.library) body.append(await libraryPanel());
     if (node.pagesList) body.append(await pagesPanel());
     if (node.freePage) body.append(await builderPanel(node));
@@ -2793,6 +2794,7 @@ Testo da scrivere.
         if (draft.builder) await builderChanges(out);
         if (draft.foci) await libraryChanges(out);
         if (draft.seo) await seoChanges(out);
+        if (draft.landingPost) await landingPostChanges(out);
         if (draft.icona) {
           if (draft.icona.remove) { if (tree[ICON_FILE]) out[ICON_FILE] = null; }
           else out[ICON_FILE] = draft.icona.sha || (draft.icona.sha = await blobFrom({ blob: draft.icona.blob }));
@@ -3221,6 +3223,39 @@ Testo da scrivere.
     if (json !== (texts[SEO_FILE] || "{}\n") && (Object.keys(all).length || tree[SEO_FILE])) out[SEO_FILE] = await blobFrom({ text: json });
   }
 
+  // content/landing.json = {"post": {"tipo": "feed|carosello|foto|video", "quanti": 1-24}}: which Instagram posts the landing
+  // shows (tools/build_pages.py reads it; with no post of that type it falls back to "feed").
+  const LANDING_FILE = "content/landing.json";
+  const POST_TIPI = [["feed", "Ultimi dal feed", "Tutti i post, dal più recente"], ["carosello", "Caroselli", "Solo i post con più foto"],
+    ["foto", "Foto", "Solo i post con una foto"], ["video", "Video", "Solo i video (si vede la copertina)"]];
+
+  async function landingPostPanel() {
+    let all = {};
+    try { all = JSON.parse(await readText(LANDING_FILE, true) || "{}") || {}; } catch (e) { all = {}; }
+    const cur = all.post && typeof all.post === "object" ? all.post : {};
+    const state = { tipo: POST_TIPI.some((t) => t[0] === cur.tipo) ? cur.tipo : "feed", quanti: Number.isInteger(cur.quanti) && cur.quanti >= 1 && cur.quanti <= 24 ? cur.quanti : 10 };
+    draft.landingPost = state;
+    const radios = POST_TIPI.map(([v, label, hint]) => {
+      const r = h("input", { type: "radio", name: "lp-tipo", value: v });
+      r.checked = state.tipo === v;
+      r.addEventListener("change", () => { state.tipo = v; markDirty(); });
+      return h("label", { class: "lp-opt" }, r, h("span", {}, h("strong", {}, label), h("small", { class: "hint" }, hint)));
+    });
+    const n = h("input", { type: "number", id: "lp-n", min: "1", max: "24", value: String(state.quanti) });
+    n.addEventListener("input", () => { const v = parseInt(n.value, 10); if (v >= 1 && v <= 24) { state.quanti = v; markDirty(); } });
+    return h("section", { class: "panel" }, h("h2", {}, "Post di Instagram nella landing"),
+      h("p", { class: "hint" }, "Scegli che tipo di post mostrare. Se non ce n’è nessuno di quel tipo, la landing mostra gli ultimi dal feed."),
+      h("div", { class: "lp-opts", role: "radiogroup", "aria-label": "Tipo di post" }, radios),
+      h("label", { class: "field", for: "lp-n" }, h("span", {}, "Quanti post (da 1 a 24)"), n));
+  }
+
+  async function landingPostChanges(out) {
+    const all = JSON.parse(await readText(LANDING_FILE, true) || "{}") || {};
+    all.post = { tipo: draft.landingPost.tipo, quanti: draft.landingPost.quanti };
+    const json = JSON.stringify(all, null, 2) + "\n";
+    if (json !== (texts[LANDING_FILE] || "")) out[LANDING_FILE] = await blobFrom({ text: json });
+  }
+
   // ---------------------------------------------------------------- history
   // Every save is a commit, so any earlier version of an element can come back: the files of the element
   // (its photos folder, layout, page JSON...) are set as they were after that commit, and the text fields it
@@ -3239,6 +3274,7 @@ Testo da scrivere.
     if (node.facts) whole.add(`content/schede/${node.facts.slug}.json`);
     if (node.freePage) { whole.add(`${PAGE_DIR}${node.freePage}.json`); prefixes.add(`img/${node.freePage}/`); }
     if (node.settings || node.headerFooter) whole.add(SITO_FILE);
+    if (node.landingPost) whole.add(LANDING_FILE);
     if (node.instagram) whole.add(`content/instagram/${node.instagram}.json`);
     if (node.videos) whole.add(`content/video/${node.videos}.json`);
     if (node.posters) { whole.add(`content/locandine/${node.posters}.json`); prefixes.add(`img/${node.posters}/`); prefixes.add(`stampa/${node.posters}/`); }

@@ -1816,6 +1816,34 @@ def main():
         redirect(old, new)
 
 
+TIPI_POST = {"foto": "IMAGE", "video": "VIDEO", "carosello": "CAROUSEL_ALBUM"}
+
+
+def landing_post_choice():
+    """content/landing.json {"post": {"tipo": "feed|carosello|foto|video", "quanti": N}}: which Instagram posts the landing shows.
+    Anything missing or unknown means "feed" (all of them, as before)."""
+    try:
+        c = json.loads((ROOT / "content" / "landing.json").read_text(encoding="utf-8")).get("post", {})
+    except (OSError, ValueError, AttributeError):
+        c = {}
+    c = c if isinstance(c, dict) else {}
+    tipo = c.get("tipo") if c.get("tipo") in TIPI_POST else "feed"
+    n = c.get("quanti") if isinstance(c.get("quanti"), int) and 1 <= c["quanti"] <= 24 else None
+    return tipo, n
+
+
+def filter_feed_markup(markup, posts, tipo, n):
+    """Keeps in the feed markup only the <li> of the posts of that type (their saved "tipo"); if none is left, the feed as it is."""
+    if tipo == "feed" or not markup:
+        return markup
+    keep = [p["foto"] for p in posts if isinstance(p, dict) and p.get("tipo") == TIPI_POST[tipo] and p.get("foto")]
+    cells = re.findall(r"<li>.*?</li>", markup, re.S)
+    chosen = [c for c in cells if any(f in c for f in keep)][:n or len(cells)]
+    if not chosen:
+        return markup
+    return markup.replace("".join(cells), "".join(chosen), 1) if "".join(cells) in markup else markup
+
+
 def sync_landing():
     """boheme-landing-page.html (hand-made, noindex, the landing at its fixed address) shows the same blocks as boheme.html: the numbers, the formats
     carousels, the Osservatorio band and the Instagram feed. Their markup is copied, as just built, between the
@@ -1832,6 +1860,12 @@ def sync_landing():
         "feed": block(re.search(r'^  <section class="bv-feed-wrap[^\n]*</section>$', ref, re.M)),
         "focus": block(re.search(r'^  <section class="bv-focus.*?^  </section>$', ref, re.M | re.S)),
     }
+    tipo, quanti = landing_post_choice()
+    try:
+        posts = json.loads((ROOT / "content" / "instagram" / "feed-boheme.json").read_text(encoding="utf-8")).get("post", [])
+    except (OSError, ValueError, AttributeError):
+        posts = []
+    parts["feed"] = filter_feed_markup(parts["feed"], posts, tipo, quanti)
     if parts["focus"]:  # the landing's own call to action, under the text of the band
         parts["focus"] = re.sub(r'(<p class="bv-focus-more">.*?</p>)(</div>)',
                                 r'\1<a class="lp-cta" href="#contatti">PARTECIPA ALL’INIZIATIVA</a>\2', parts["focus"], count=1, flags=re.S)

@@ -52,6 +52,8 @@ window.PROGETTI_FOTO = { faccioni: "faccioni", "place-of-freedom": "place-of-fre
 window.photoProject = photoProject;
 
 window.STRUTTURA = [
+  { id: "landing", title: "Landing Bohème", page: "boheme-landing-page.html", noPage: true, landingPost: true,
+    note: "Quali post di Instagram mostra la landing. La scelta si salva in bozza: arriva sul sito solo con “Aggiorna layout”." },
   { id: "header-footer", title: "Header e footer", page: "index.html#footer", headerFooter: true,
     note: "Le parti uguali in tutte le pagine: il nome e il menu in alto, e tutto il footer (scritta grande, colonne, link, riga in fondo)." },
   {
