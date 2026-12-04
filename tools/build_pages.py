@@ -1817,10 +1817,10 @@ def main():
 
 
 def sync_landing():
-    """boheme-landing-anteprima.html (hand-made, noindex) shows the same blocks as boheme.html: the numbers, the formats
+    """boheme-landing-page.html (hand-made, noindex, the landing at its fixed address) shows the same blocks as boheme.html: the numbers, the formats
     carousels, the Osservatorio band and the Instagram feed. Their markup is copied, as just built, between the
     <!-- auto:name --> ... <!-- /auto:name --> markers, so the daily Instagram update reaches it too."""
-    f = ROOT / "boheme-landing-anteprima.html"
+    f = ROOT / "boheme-landing-page.html"
     src = ROOT / "boheme.html"
     if not f.is_file() or not src.is_file():
         return
