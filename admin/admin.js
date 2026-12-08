@@ -439,7 +439,7 @@
     if (node.posters) body.append(await postersPanel(node));
     if (node.videos) body.append(await videosPanel(node));
     if (node.instagram) body.append(await instagramPanel(node));
-    if (node.landingPost) body.append(await landingPostPanel());
+    if (node.landingPost) body.append(await landingTextsPanel(), await landingPostPanel(), layoutPanel());
     if (node.library) body.append(await libraryPanel());
     if (node.pagesList) body.append(await pagesPanel());
     if (node.freePage) body.append(await builderPanel(node));
@@ -2795,6 +2795,7 @@ Testo da scrivere.
         if (draft.foci) await libraryChanges(out);
         if (draft.seo) await seoChanges(out);
         if (draft.landingPost) await landingPostChanges(out);
+        if (draft.landingTexts) await landingTextsChanges(out);
         if (draft.icona) {
           if (draft.icona.remove) { if (tree[ICON_FILE]) out[ICON_FILE] = null; }
           else out[ICON_FILE] = draft.icona.sha || (draft.icona.sha = await blobFrom({ blob: draft.icona.blob }));
@@ -2954,6 +2955,8 @@ Testo da scrivere.
       if (draft.builder) { await applyPages(); renderNav(); if (draft.builder.afterSave) draft.builder.afterSave(); }
       if (draft.homeDraft && draft.homeDraft.afterSave) draft.homeDraft.afterSave();
       if (draft.building != null) { await loadBuilding(); renderNav(); }
+      // i testi della landing appena salvati sono il nuovo punto di partenza
+      if (draft.landingTexts) draft.landingTexts.forEach((r) => { if (r.after) r.before = r.after; });
       if (!sha) { st.textContent = "Niente da salvare"; return; }
       st.textContent = "Salvato. Il sito si aggiorna in 1-2 minuti…";
       waitPublished(sha, node);
@@ -3256,6 +3259,54 @@ Testo da scrivere.
     if (json !== (texts[LANDING_FILE] || "")) out[LANDING_FILE] = await blobFrom({ text: json });
   }
 
+  // Testi della landing: si leggono dalla pagina e si cambiano lì, uno per uno (admin/landing.js).
+  const LANDING_PAGE = "boheme-landing-page.html";
+
+  async function landingTextsPanel() {
+    const rows = LandingAdmin.readTexts(await readText(LANDING_PAGE, true)).map((t) => ({ key: t.key, before: t.text, after: t.text }));
+    draft.landingTexts = rows;
+    return h("section", { class: "panel" }, h("h2", {}, "Testi della landing"),
+      h("p", { class: "hint" }, "Cambia solo i testi che tocchi: il resto della pagina resta com’è. Se nel frattempo un testo è cambiato, non viene sovrascritto."),
+      rows.map((r) => {
+        const area = h("textarea", { id: "lt-" + r.key, rows: r.before.length > 90 ? 5 : 2 });
+        area.value = r.before;
+        area.addEventListener("input", () => { r.after = area.value.replace(/\s+/g, " ").trim(); markDirty(); });
+        return h("label", { class: "field", for: "lt-" + r.key }, h("span", {}, r.key.replace(/-/g, " ")), area);
+      }));
+  }
+
+  async function landingTextsChanges(out) {
+    const changed = draft.landingTexts.filter((r) => r.after && r.after !== r.before);
+    if (!changed.length) return;
+    const text = LandingAdmin.applyTexts(await readText(LANDING_PAGE, true), changed);
+    out[LANDING_PAGE] = await blobFrom({ text });
+  }
+
+  // «Aggiorna layout»: apre una richiesta (issue) sul repository, che un agente raccoglie. Non pubblica niente da sé.
+  const LAYOUT_LABEL = "aggiorna-layout";
+
+  function layoutPanel() {
+    const msg = h("p", { class: "hint", "aria-live": "polite" });
+    const ask = async () => {
+      btn.disabled = true;
+      try {
+        const open = await gh("GET", `/repos/${REPO}/issues?state=open&labels=${LAYOUT_LABEL}`);
+        if (open.length) msg.textContent = `C’è già una richiesta aperta (n. ${open[0].number}): non ne creo un’altra.`;
+        else if (confirm("Chiedo di aggiornare il layout della landing dal disegno Figma?")) {
+          const issue = await gh("POST", `/repos/${REPO}/issues`, { title: "Aggiorna layout della landing", labels: [LAYOUT_LABEL],
+            body: "Richiesta dal pannello admin: riportare nella landing (pagina di anteprima) il layout del disegno Figma, senza toccare i testi modificati e senza pubblicare la home." });
+          msg.textContent = `Richiesta inviata (n. ${issue.number}).`;
+        }
+      } catch (e) {
+        msg.textContent = e.status === 403 || e.status === 404 ? "Al token manca il permesso «Issues: Read and write»." : "Non riuscito: " + e.message;
+      }
+      btn.disabled = false;
+    };
+    const btn = h("button", { type: "button", class: "btn", onclick: ask }, "Aggiorna layout");
+    return h("section", { class: "panel" }, h("h2", {}, "Layout"),
+      h("p", { class: "hint" }, "Manda la richiesta di riportare sulla landing il disegno Figma. Il cambio non è immediato."), btn, msg);
+  }
+
   // ---------------------------------------------------------------- history
   // Every save is a commit, so any earlier version of an element can come back: the files of the element
   // (its photos folder, layout, page JSON...) are set as they were after that commit, and the text fields it
@@ -3490,8 +3541,11 @@ Testo da scrivere.
 
   // ---------------------------------------------------------------- login
 
+  // con un codice di accesso il token resta cifrato in questo browser; sbloccato vale finché la scheda è aperta
+  const SEALED = KEY + "-sealed";
+
   async function start() {
-    token = localStorage.getItem(KEY);
+    token = localStorage.getItem(KEY) || sessionStorage.getItem(KEY);
     if (!token) return showLogin();
     try {
       await loadTree();
@@ -3510,15 +3564,30 @@ Testo da scrivere.
 
   function showLogin(msg) {
     document.body.classList.remove("ready");
-    const input = $("#token");
+    const input = $("#token"), code = $("#code"), sealed = localStorage.getItem(SEALED);
+    input.hidden = $("#token-label").hidden = !!sealed;
+    $("#code-label").textContent = sealed ? "Codice di accesso" : "Codice di accesso (facoltativo, almeno 8 caratteri)";
+    $("#forget").hidden = !sealed;
+    $("#forget").onclick = () => { if (confirm("Per rientrare servirà di nuovo il token GitHub. Continuo?")) { localStorage.removeItem(SEALED); location.reload(); } };
     $("#login-msg").textContent = msg || "";
     $("#login").onsubmit = async (e) => {
       e.preventDefault();
-      token = input.value.trim();
+      const chosen = code.value;
+      if (sealed) {
+        try { token = await LandingAdmin.unseal(sealed, chosen); } catch (err) { $("#login-msg").textContent = "Codice sbagliato."; return; }
+      } else {
+        token = input.value.trim();
+        if (!token) { $("#login-msg").textContent = "Serve il token GitHub."; return; }
+        if (chosen && chosen.length < 8) { $("#login-msg").textContent = "Il codice deve avere almeno 8 caratteri."; return; }
+      }
       try {
         await gh("GET", `/repos/${REPO}`);
-        localStorage.setItem(KEY, token);
-        input.value = "";
+        if (sealed || chosen) {
+          if (!sealed) localStorage.setItem(SEALED, await LandingAdmin.seal(token, chosen));
+          localStorage.removeItem(KEY);
+          sessionStorage.setItem(KEY, token);
+        } else localStorage.setItem(KEY, token);
+        input.value = code.value = "";
         start();
       } catch (err) {
         $("#login-msg").textContent = "Token non valido per " + REPO + " (" + err.status + ").";
@@ -3526,7 +3595,7 @@ Testo da scrivere.
     };
   }
 
-  $("#logout").addEventListener("click", () => { localStorage.removeItem(KEY); location.reload(); });
+  $("#logout").addEventListener("click", () => { localStorage.removeItem(KEY); sessionStorage.removeItem(KEY); location.reload(); });
   $("#preview iframe").addEventListener("load", () => {
     // the online page can be older than the panel (just saved, or not saved yet): show what the fields say
     try { $("#main").querySelectorAll("[data-live]").forEach((el) => livePreview(el.dataset.live, el.value)); } catch (e) { /* not ready */ }

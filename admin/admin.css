@@ -494,3 +494,5 @@ body.no-preview .preview { display: none; }
 .lp-opt { display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border: 1px solid var(--rule); border-radius: 8px; background: #fff; cursor: pointer; }
 .lp-opt span { display: grid; gap: 2px; }
 .lp-opt:has(input:checked) { border-color: var(--ink); }
+
+.login [hidden] { display: none; }
