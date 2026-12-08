@@ -1769,7 +1769,7 @@ def version_admin():
     admin.js compares that version with the one on GitHub and offers a reload when they differ."""
     f = ROOT / "admin" / "index.html"
     s = f.read_text(encoding="utf-8")
-    for name in ("admin.css", "struttura.js", "admin.js"):
+    for name in ("admin.css", "landing.js", "struttura.js", "admin.js"):
         s = re.sub(rf'(["\']){re.escape(name)}(\?v=[0-9a-f]+)?\1', rf'\g<1>{name}?v={git_blob_sha(ROOT / "admin" / name)[:12]}\1', s)
     # the tab icon of the site, also for the admin
     s = re.sub(r'(<link rel="(?:icon|apple-touch-icon)"[^>]*>\n)+', lambda m: icon_links("../") + "\n", s, count=1)
