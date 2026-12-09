@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Admin · Simone Carducci</title>
+<link rel="icon" href="../assets/favicon.svg?v=8007f7c3" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon-32.png?v=cc73d960" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png?v=a2e25af1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="admin.css?v=2cd068697a9f">
+</head>
+<body class="no-preview-mobile">
+<!-- Admin of the portfolio: texts and photos per page, following the information architecture.
+     Structure: admin/struttura.js · logic: admin/admin.js · guide: docs/ADMIN.md -->
+<form id="login" class="login">
+  <h1>Simone Carducci <span>admin</span></h1>
+  <label for="token" id="token-label">Token GitHub</label>
+  <input id="token" type="password" autocomplete="current-password" placeholder="github_pat_…">
+  <label for="code" id="code-label">Codice di accesso (facoltativo, almeno 8 caratteri)</label>
+  <input id="code" type="password" autocomplete="off">
+  <button class="primary" type="submit">Entra</button>
+  <p id="login-msg" class="error" aria-live="polite"></p>
+  <button type="button" id="forget" hidden>Dimentica questo dispositivo</button>
+  <p class="muted">Il token resta solo in questo browser. Come crearlo: <a href="https://github.com/simonecarduccii/simonecarducci/blob/main/docs/ADMIN.md" target="_blank" rel="noopener">guida</a>.</p>
+</form>
+
+<div class="app">
+  <aside class="side">
+    <a class="brand" href="../" target="_blank" rel="noopener">Simone Carducci <span>admin</span></a>
+    <nav id="nav" aria-label="Pagine del sito"></nav>
+    <div class="side-foot">
+      <button id="toggle-preview" type="button">Anteprima sì/no</button>
+      <button id="logout" type="button">Esci</button>
+    </div>
+  </aside>
+  <main id="main" class="main"></main>
+  <aside id="preview" class="preview">
+    <div class="preview-bar"><span>Anteprima del sito online <small class="muted">· clic su un testo o una foto per modificarlo</small></span><a href="../" target="_blank" rel="noopener">apri ↗</a></div>
+    <iframe title="Anteprima della pagina" src="about:blank"></iframe>
+  </aside>
+</div>
+<script src="landing.js?v=ab5fb3221ddb"></script>
+<script src="struttura.js?v=20e97d374714"></script>
+<script src="admin.js?v=618fe31fadb3"></script>
+</body>
+</html>
