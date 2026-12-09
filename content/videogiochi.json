@@ -1,0 +1,7 @@
+{
+  "giochi": [
+    { "titolo": "Rotta di ritorno (esempio)", "anno": 2024, "ruolo": "Game designer", "descrizione": "Un viaggio breve tra isole immaginarie, con scelte che cambiano il paesaggio." },
+    { "titolo": "Città di carta (esempio)", "anno": 2023, "ruolo": "Narrative designer", "descrizione": "Una storia interattiva costruita attorno ai ricordi di un quartiere." },
+    { "titolo": "Segnale zero (esempio)", "anno": 2022, "ruolo": "Creative developer", "descrizione": "Un prototipo esplorativo suoni, segnali e mappe da ricomporre." }
+  ]
+}

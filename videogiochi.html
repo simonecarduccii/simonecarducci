@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#FAFAFA">
+<title>Videogiochi — Simone Carducci</title>
+<style>
+:root{color-scheme:light dark;--bg:#FAFAFA;--fg:#1A1A1A;--muted:#595959;--line:#d8d8d8;--card:#f0f0f0}
+@media(prefers-color-scheme:dark){:root{--bg:#121212;--fg:#F2F2F2;--muted:#bdbdbd;--line:#454545;--card:#202020}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.55}.wrap{width:min(100% - 40px,1040px);margin:auto}.site-header{padding:22px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}.brand{font-weight:650;color:inherit;text-decoration:none}.nav a,.back{color:inherit;text-underline-offset:4px}main{padding:clamp(48px,9vw,100px) 0}.eyebrow{font-size:.82rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}h1{font-size:clamp(2.5rem,8vw,5rem);line-height:1.02;letter-spacing:-.055em;margin:.2em 0}.intro{max-width:620px;color:var(--muted);margin:20px 0 52px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}.card{border:1px solid var(--line);border-radius:8px;overflow:hidden}.placeholder{aspect-ratio:16/10;background:var(--card);display:grid;place-items:center;color:var(--muted);font-size:.85rem}.body{padding:18px}.meta{color:var(--muted);font-size:.88rem;margin:0 0 8px}.body h2{font-size:1.25rem;margin:0 0 8px}.body p:last-child{margin:0}.badge{display:inline-block;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--line);border-radius:99px;padding:2px 8px;margin-bottom:12px}.back{display:inline-block;margin-top:45px}@media(max-width:680px){.grid{grid-template-columns:1fr;gap:16px}.wrap{width:min(100% - 32px,560px)}.intro{margin-bottom:34px}}
+</style>
+</head>
+<body><header class="site-header wrap"><a class="brand" href="index.html">Simone Carducci</a><nav class="nav" aria-label="Menu principale"><a href="about.html">about</a></nav></header>
+<main class="wrap"><p class="eyebrow">Portfolio · in lavorazione</p><h1>Videogiochi</h1><p class="intro">Una selezione di progetti tra idee, mondi e meccaniche. Le schede qui sotto sono contenuti dimostrativi.</p><section class="grid" id="games" aria-label="Videogiochi"></section><a class="back" href="index.html">← Torna alla home</a></main>
+<script>
+fetch('content/videogiochi.json').then(r=>r.json()).then(data=>{document.querySelector('#games').innerHTML=data.giochi.map(g=>`<article class="card"><div class="placeholder" role="img" aria-label="Immagine segnaposto per ${g.titolo}">Immagine segnaposto</div><div class="body"><span class="badge">Esempio</span><p class="meta">${g.anno} · ${g.ruolo}</p><h2>${g.titolo}</h2><p>${g.descrizione}</p></div></article>`).join('')}).catch(()=>{document.querySelector('#games').textContent='Le schede non sono al momento disponibili.'});
+</script></body></html>
